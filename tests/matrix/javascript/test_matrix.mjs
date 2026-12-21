@@ -37,6 +37,11 @@ assert.ok(parseDate(cases.dates.valid.input));
 assert.equal(parseDate(cases.dates.invalid.input), undefined);
 assert.equal(daysBetween(cases.dates.daysBetween.start, cases.dates.daysBetween.end), cases.dates.daysBetween.expected);
 assert.ok(parseDate(cases.dates.localDateTime.input));
+assert.equal(parseDate("2024-03-01T00:30:00+01:00").toISOString(), "2024-02-29T23:30:00.000Z");
+assert.equal(parseDate("2023-12-31T23:30:00-02:00").toISOString(), "2024-01-01T01:30:00.000Z");
+assert.equal(daysBetween("2024-02-28", "2024-03-01"), 2);
+assert.equal(daysBetween("2023-02-28", "2023-03-01"), 1);
+assert.equal(daysBetween("2024-01-01T01:00:00+02:00", "2023-12-31T23:00:00Z"), 0);
 
 // Validation: Canonical fixture cases
 assert.equal(isNonEmpty(cases.validation.nonEmpty.input), cases.validation.nonEmpty.expected);
