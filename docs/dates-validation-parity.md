@@ -6,7 +6,7 @@ Phase 5 strengthens date/time and validation coverage while keeping existing Typ
 
 Date utilities accept ISO-like date/time strings. Empty, non-string, and malformed values return the language-appropriate absence representation rather than producing a partially valid result.
 
-`daysBetween` uses elapsed time in 24-hour units and returns a signed integer. JavaScript relies on the runtime date parser. Python normalizes timezone-less parsed values to UTC so naive and explicit-UTC values have one documented interpretation.
+`daysBetween` uses elapsed time in 24-hour units and returns a signed integer. JavaScript relies on the runtime date parser. Python's `parse_date` preserves explicit ISO-8601 offsets, including negative offsets, and treats timezone-less values as UTC by attaching UTC without changing the clock fields. A trailing `Z` is parsed as UTC. Callers that need a common instant can convert the returned aware datetime with `.astimezone(timezone.utc)`.
 
 Timezone-sensitive behavior must never be assumed from the machine locale. Callers should provide an explicit timezone or UTC representation when an instant matters.
 

@@ -2,6 +2,7 @@ import importlib.util
 import json
 import pathlib
 import unittest
+from datetime import timedelta, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
@@ -51,6 +52,17 @@ class CrossLanguageMatrixTest(unittest.TestCase):
         self.assertIsNone(dates.parse_date(d["invalid"]["input"]))
         self.assertEqual(dates.days_between(d["daysBetween"]["start"], d["daysBetween"]["end"]), d["daysBetween"]["expected"])
         self.assertIsNotNone(dates.parse_date(d["localDateTime"]["input"]))
+
+    def test_python_dates_preserve_explicit_offsets(self):
+        positive = dates.parse_date("2026-10-26T12:00:00+05:30")
+        negative = dates.parse_date("2026-10-26T12:00:00-04:00")
+        utc = dates.parse_date("2026-10-26T12:00:00Z")
+
+        self.assertEqual(positive.utcoffset(), timedelta(hours=5, minutes=30))
+        self.assertEqual(positive.astimezone(timezone.utc).isoformat(), "2026-10-26T06:30:00+00:00")
+        self.assertEqual(negative.utcoffset(), timedelta(hours=-4))
+        self.assertEqual(negative.astimezone(timezone.utc).isoformat(), "2026-10-26T16:00:00+00:00")
+        self.assertEqual(utc.utcoffset(), timedelta(0))
 
     def test_validation(self):
         v = cases["validation"]
