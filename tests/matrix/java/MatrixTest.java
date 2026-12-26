@@ -22,6 +22,13 @@ public final class MatrixTest {
         check(StringUtils.normalizeWhitespace("  hello \t world  ").equals("hello world"), "strings whitespace");
         check(StringUtils.toTitleCase("hello world").equals("Hello World"), "strings title");
         check(NumberUtils.clamp(-2, 0, 10) == 0 && NumberUtils.clamp(12, 0, 10) == 10, "numbers clamp");
+        check(NumberUtils.clamp(0, 0, 10) == 0 && NumberUtils.clamp(10, 0, 10) == 10, "numbers clamp boundaries");
+        check(NumberUtils.clamp(5, 5, 5) == 5, "numbers equal clamp bounds");
+        check(NumberUtils.clamp(5, 10, 0) == 0, "numbers inverted clamp bounds return the upper bound");
+        check(NumberUtils.isNumeric("0") && NumberUtils.isNumeric("-42") && NumberUtils.isNumeric("+42"), "numbers signed values");
+        check(NumberUtils.isNumeric("1e5") && NumberUtils.isNumeric(" 12.5 "), "numbers exponent and whitespace accepted by parseDouble");
+        check(!NumberUtils.isNumeric("") && !NumberUtils.isNumeric(" ") && !NumberUtils.isNumeric("--5") && !NumberUtils.isNumeric("12x"), "numbers malformed values");
+        check(StringUtils.normalizeWhitespace("  hello  \t world\nagain  ").equals("hello world again"), "strings whitespace normalization edges");
         check(NumberUtils.isNumeric("12.5") && !NumberUtils.isNumeric("12x"), "numbers numeric");
         check(NumberUtils.minValue(List.of(4, 2, 7)) == 2.0 && NumberUtils.maxValue(List.of(4, 2, 7)) == 7.0, "numbers min max");
         check(DateUtils.parseDate("2026-01-01T00:00:00Z") != null, "dates valid");

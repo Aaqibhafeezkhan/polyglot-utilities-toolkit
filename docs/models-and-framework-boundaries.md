@@ -40,3 +40,45 @@ Language implementations may use idiomatic types and APIs while preserving the s
 - React imports must not appear in general-purpose utility or model modules.
 - Generated-origin compatibility code should not become a second source of truth.
 - Deployment remains manual and GitHub Actions are not part of the architecture.
+
+
+## TypeScript shared model semantics
+
+The shared entry point is `utilities/models/typescript/index.ts`. It re-exports the model types and selected capability types for consumers that prefer one import surface.
+
+| Model | Public shape and meaning |
+| --- | --- |
+| `AbstractMenuItem` | Optional `id`, `label`, and `description` fields shared by menu entries. |
+| `Metadata` | Optional string `key` and `value` pair. |
+| `ModelError` | Required numeric `code` and string `message`. |
+| `Option` | Required string `id`; optional `label` and `description`. |
+| `LanguageCode` | String enum: `EN`, `DE`, `IT`, `FR`. |
+| `MessageType` | String enum: `INFO`, `WARNING`, `ERROR`, `SOLUTION`. |
+| `ProcessState` | Optional state enum: `IDLE`, `IN_PROGRESS`, or `TERMINATED`. |
+| `ProcessInstance` | Optional `processId` and `processState`. |
+| `ProcessItem` | Menu item plus optional `processDefinitionId`. |
+| `ProcessCategory` | Menu item plus optional `icon` and child `items`. |
+| `ProcessMenu` | Optional `wsToken` and menu `items`. |
+| `StartCaseProcessInstance` | Optional `wsToken`, `processDefinitionId`, and `processState` reference. |
+
+These are TypeScript compile-time interfaces and enums. Optional properties may be absent; the interfaces do not create defaults, validate untrusted JSON, freeze objects, or guarantee runtime immutability. Callers should validate external payloads at the boundary before treating them as these types.
+
+## TypeScript forms input contracts
+
+Forms remain a capability under `utilities/forms/typescript/`; the shared model index re-exports them but does not move their ownership.
+
+| Type | Required fields | Optional fields / semantics |
+| --- | --- | --- |
+| `Form` | `formType: string` | `formId`, `processId`. Base for form variants. |
+| `Forms` | None | `forms: Form[]`. Collection wrapper. |
+| `FormSubmission` | None | `formId`, `values: InputValue[]`. |
+| `InputValue` | None | `value: unknown`; consumers must validate the value against the matching form definition. |
+| `QuestionForm` | Inherits `Form.formType` | Title, conclusion, introduction, prompt, question form type, validator. |
+| `TextQuestionForm` | Inherits base form type | Optional row count. |
+| `NumberQuestionForm` | Inherits base form type; requires `inputType` | `NumberInputType.INTEGERINPUT` or `FLOATINPUT`. |
+| `DateQuestionForm` | Inherits base form type; requires `inputType` | `DateInputType` enum. |
+| `ChoiceQuestionForm` | Inherits base form type | Choice form type and `Option[]`. |
+| `SingleChoiceQuestionForm` / `MultipleChoiceQuestionForm` | Inherits choice form | No additional fields are declared. |
+| `MessageForm` | Inherits `Form.formType` | Title, content, and `MessageType`. |
+
+The generated interfaces describe data shape only. They do not define requiredness for optional properties, enforce single-versus-multiple selection, run validators, or coerce submitted values. The form's `formType` and variant-specific input type identify the intended control; validation remains an explicit caller responsibility.
