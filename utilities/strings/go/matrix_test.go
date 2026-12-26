@@ -7,6 +7,15 @@ func TestCrossLanguageMatrix(t *testing.T) {
     if got := Capitalize("hello"); got != "Hello" { t.Fatal(got) }
     if got := ReverseString("A🙂B"); got != "B🙂A" { t.Fatal(got) }
     if !IsValidEmail("user@example.com") || IsValidEmail("user@@example.com") { t.Fatal("email") }
-    if got := NormalizeWhitespace("  hello \\t world  "); got != "hello world" { t.Fatal(got) }
-    if got := ToTitleCase("hello world"); got != "Hello World" { t.Fatal(got) }
+    if got := NormalizeWhitespace("  hello \t world  "); got != "hello world" { t.Fatal(got) }
+    titleCases := map[string]string{
+        "hello world": "Hello World",
+        "  hello   WORLD  ": "Hello World",
+        "hello, world!": "Hello, World!",
+        "": "",
+        "   ": "",
+    }
+    for input, expected := range titleCases {
+        if got := ToTitleCase(input); got != expected { t.Fatalf("ToTitleCase(%q) = %q, want %q", input, got, expected) }
+    }
 }

@@ -74,6 +74,7 @@ Numeric utilities should document boundary inclusion and invalid numeric input. 
 Examples of aligned behavior:
 
 - Clamp includes both configured boundaries.
+- The JavaScript, TypeScript, Java, Python, and Go implementations compose min/max operations in the same order. When `minimum > maximum`, they return the supplied `maximum` value. This is the current observable behavior, not a request to silently reorder caller bounds; callers should provide ordered bounds unless they intentionally rely on this edge case.
 - Range utilities document inclusive or exclusive endpoints.
 - Rounding utilities document the tie-breaking rule when it matters.
 

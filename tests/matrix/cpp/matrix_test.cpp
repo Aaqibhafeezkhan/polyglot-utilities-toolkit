@@ -68,6 +68,8 @@ int main() {
     assert(minValue({-5, 0, 5}) == -5);
     assert(minValue({4, 4, 4}) == 4);
     assert(minValue({INT_MIN, 0, INT_MAX}) == INT_MIN);
+    assert(minValue({9, 9, 9}) == 9);
+    assert(minValue({INT_MAX, INT_MIN}) == INT_MIN);
 
     assert(maxValue({4, 2, 7}) == 7);
     assert(maxValue({}) == 0);
@@ -76,6 +78,8 @@ int main() {
     assert(maxValue({-5, 0, 5}) == 5);
     assert(maxValue({4, 4, 4}) == 4);
     assert(maxValue({INT_MIN, 0, INT_MAX}) == INT_MAX);
+    assert(maxValue({9, 9, 9}) == 9);
+    assert(maxValue({INT_MAX, INT_MIN}) == INT_MAX);
 
     assert(isNumeric("12.5"));
     assert(!isNumeric("12x"));
@@ -88,6 +92,8 @@ int main() {
     assert(isNumeric("-12.345"));
     assert(isNumeric("1e5"));
     assert(isNumeric("-2.5e-3"));
+    assert(isNumeric("+0"));
+    assert(isNumeric("1e-12"));
     assert(!isNumeric(" "));
     assert(!isNumeric("  12"));
     assert(!isNumeric("12  "));
@@ -95,4 +101,6 @@ int main() {
     assert(!isNumeric("."));
     assert(!isNumeric("-"));
     assert(!isNumeric("--5"));
+    assert(!isNumeric("1 2"));
+    assert(!isNumeric("12.5x"));
 }

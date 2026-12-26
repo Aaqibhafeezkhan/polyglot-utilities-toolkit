@@ -280,6 +280,8 @@ Expected result:
 hello world
 ```
 
+The same whitespace-normalization example is provided for every language with an existing `normalizeWhitespace` helper. C++ is intentionally omitted because its current string capability does not expose a whitespace-normalization function.
+
 ## Numbers: clamp
 
 The shared behavior is: restrict a value to an inclusive `[minimum, maximum]` range. If the value is below the lower bound it returns the lower bound; if above the upper bound it returns the upper bound; if within or exactly on either boundary it returns the value unchanged. Note that C++ currently remains a partial implementation and does not provide a clamp helper under `utilities/numbers/cpp/`.
@@ -404,3 +406,26 @@ println(NumberUtils.clamp(12.0, 0.0, 10.0)) // 10.0 (above)
 - Contributor workflow: [docs/contributing.md](../docs/contributing.md)
 
 When adding a new public capability, prefer extending an existing capability example or adding a new capability-specific example rather than creating a language-first example tree.
+
+
+## Runtime: session timeout counter
+
+The TypeScript runtime capability exports a React component that keeps a countdown in the current browser tab's `sessionStorage`. It is a UI integration, not a framework-independent utility. Import it from the capability path and render it inside a React tree:
+
+```tsx
+import SessionTimeoutCounter from "../utilities/runtime/typescript/SessionTimer";
+
+export function SessionAwarePage() {
+  return (
+    <>
+      <SessionTimeoutCounter />
+      <main>
+        <h1>Session-aware page</h1>
+        <p>The counter runs while this component is mounted.</p>
+      </main>
+    </>
+  );
+}
+```
+
+The initial duration is 300 seconds. A valid non-negative stored integer is resumed on mount; otherwise the default is used. The component stores the remaining seconds once per tick, removes the key at zero, and returns no visible markup. Because it uses `window` and React effects, it belongs in a client-rendered React environment. The storage key is scoped to the browser tab's session; it is not a server-side session or an authentication mechanism.
