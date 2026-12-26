@@ -21,21 +21,24 @@ int main() {
     assert(uniqueValues({5}) == std::vector<int>({5}));
     assert(uniqueValues({2, 2, 2}) == std::vector<int>({2}));
     assert(uniqueValues({4, 3, 2, 1}) == std::vector<int>({1, 2, 3, 4}));
+    assert(uniqueValues({INT_MAX, INT_MIN, 0, INT_MAX}) == std::vector<int>({INT_MIN, 0, INT_MAX}));
+    assert(uniqueValues({-7, -7, -2, -7}) == std::vector<int>({-7, -2}));
 
     assert(sum({1, 2, 3, 4}) == 10);
     assert(sum({}) == 0);
     assert(sum({-5, 5}) == 0);
     assert(sum({-2, -3, 5}) == 0);
+    assert(sum({INT_MIN, INT_MAX}) == -1);
 
     assert(average({1, 2, 3, 4}) == 2.5);
     assert(average({}) == 0.0);
     assert(average({7}) == 7.0);
     assert(average({-2, 2}) == 0.0);
+    assert(average({INT_MIN, INT_MAX}) == -0.5);
 
     assert(isEmpty(""));
     assert(!isEmpty("text"));
 
-    // Strings: capitalize
     assert(capitalize("") == "");
     assert(capitalize("hello") == "Hello");
     assert(capitalize("Hello") == "Hello");
@@ -43,10 +46,8 @@ int main() {
     assert(capitalize("123abc") == "123abc");
     assert(capitalize("!hello") == "!hello");
     assert(capitalize(" hello") == " hello");
-    // Non-ASCII UTF-8: byte-oriented pass-through (does not map Unicode code points)
-    assert(capitalize("é") == "é");
+    assert(capitalize("école") == "école");
 
-    // Strings: toLower & toUpper
     assert(toLower("") == "");
     assert(toUpper("") == "");
     assert(toLower("HeLLo WoRLd 123!@#") == "hello world 123!@#");
@@ -55,14 +56,11 @@ int main() {
     assert(toUpper("ALREADY UPPER") == "ALREADY UPPER");
     assert(toLower("12345!@#$%^&*()") == "12345!@#$%^&*()");
     assert(toUpper("12345!@#$%^&*()") == "12345!@#$%^&*()");
-    // Non-ASCII UTF-8: byte-oriented pass-through without modification
-    assert(toLower("Café") == "café");
-    assert(toUpper("Café") == "CAFé");
+    assert(toLower(u8"ÉCOLE") == u8"École");
+    assert(toUpper(u8"école") == u8"éCOLE");
 
-    // Strings: reverseString
     assert(reverseString("ABC") == "CBA");
 
-    // Numbers: minValue
     assert(minValue({4, 2, 7}) == 2);
     assert(minValue({}) == 0);
     assert(minValue({0}) == 0);
@@ -71,7 +69,6 @@ int main() {
     assert(minValue({4, 4, 4}) == 4);
     assert(minValue({INT_MIN, 0, INT_MAX}) == INT_MIN);
 
-    // Numbers: maxValue
     assert(maxValue({4, 2, 7}) == 7);
     assert(maxValue({}) == 0);
     assert(maxValue({0}) == 0);
@@ -80,7 +77,6 @@ int main() {
     assert(maxValue({4, 4, 4}) == 4);
     assert(maxValue({INT_MIN, 0, INT_MAX}) == INT_MAX);
 
-    // Numbers: isNumeric
     assert(isNumeric("12.5"));
     assert(!isNumeric("12x"));
     assert(!isNumeric(""));
