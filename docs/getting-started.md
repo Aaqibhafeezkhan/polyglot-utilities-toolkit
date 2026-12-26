@@ -155,6 +155,18 @@ For a new language, add it beneath existing capability directories rather than c
 
 For a new capability, document its boundary in [docs/utility-taxonomy.md](utility-taxonomy.md) before adding implementations.
 
+## Troubleshooting manual verification
+
+The repository keeps verification manual. Start with the command documented for the language and capability you changed; you do not need to install every toolchain.
+
+- **A command cannot find a file or project.** Check that your working directory is the repository root before running a matrix command. Commands such as `mvn test`, `go test ./...`, and `cargo test` run from the relevant capability directory, not from an unrelated directory.
+- **A runtime or compiler command is not found.** Install the runtime listed for that language in [Choose one language](#2-choose-one-language), then open a new terminal and confirm its version before retrying.
+- **A build tool reports that it cannot find a project.** Check the language section for the expected project path. Java, Go, Rust, C#, and Kotlin capabilities are independent projects; run their tool from the directory containing that project's build file.
+- **A matrix command fails while a single capability test passes.** Check the matrix runner instructions and the canonical cases in [the matrix guide](cross-language-test-matrix.md). A native runner may intentionally cover more than one capability.
+- **A result differs between languages.** Compare the observable behavior with [the cross-language contract](cross-language-contracts.md). Record an intentional semantic difference there rather than changing one implementation to imitate another language's API.
+
+For language-specific requirements and exact commands, return to the relevant section above. Avoid changing a command or installing an additional toolchain until you have confirmed which project the issue asks you to verify.
+
 ## Manual project policy
 
 There are no GitHub Actions in the project. Build, test, and deployment workflows remain manual by design.
