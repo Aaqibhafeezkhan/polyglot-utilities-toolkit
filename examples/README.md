@@ -88,6 +88,65 @@ println(CollectionUtils.unique(values))
 
 The source language keeps its normal collection types and naming conventions. The compatibility contract is the resulting behavior, not a shared API signature.
 
+## Collections: group records by a key
+
+The shared behavior is: collect records with the same category into one group while preserving every record. The examples use the existing `groupBy` / `group_by` helpers; they do not add a new collection API.
+
+### JavaScript
+
+```javascript
+import { groupBy } from "../../utilities/collections/javascript/collection_utils.js";
+
+const books = [
+  { category: "fiction", title: "Dune" },
+  { category: "history", title: "The Silk Roads" },
+  { category: "fiction", title: "Kindred" }
+];
+
+console.log(groupBy(books, "category"));
+```
+
+Expected grouping:
+
+```text
+fiction -> [Dune, Kindred]
+history -> [The Silk Roads]
+```
+
+### Python
+
+```python
+from utilities.collections.python.collection_utils import group_by
+
+books = [
+    {"category": "fiction", "title": "Dune"},
+    {"category": "history", "title": "The Silk Roads"},
+    {"category": "fiction", "title": "Kindred"},
+]
+
+print(group_by(books, "category"))
+```
+
+### Java
+
+```java
+import io.polyglotutilities.collections.CollectionUtils;
+import java.util.List;
+
+record Book(String category, String title) {}
+
+var books = List.of(
+    new Book("fiction", "Dune"),
+    new Book("history", "The Silk Roads"),
+    new Book("fiction", "Kindred")
+);
+
+var groups = CollectionUtils.groupBy(books, Book::category);
+System.out.println(groups);
+```
+
+All three examples group the two fiction records together and keep the history record separate. JavaScript and Python return key-to-list objects/maps, while Java returns a typed `Map`. Go's helper also returns a map, so iteration order when printing groups is not guaranteed.
+
 ## Strings: whitespace normalization
 
 The shared behavior is: collapse runs of whitespace characters into a single space and trim leading and trailing whitespace.

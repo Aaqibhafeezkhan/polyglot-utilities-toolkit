@@ -4,9 +4,37 @@ The matrix is the manual compatibility suite for the repository's equivalent cor
 
 ## Canonical cases
 
-tests/matrix/fixtures/core-utility-cases.json defines representative inputs and expected semantic results for collections, strings, numbers, dates, and validation.
+`tests/matrix/fixtures/core-utility-cases.json` is the shared JSON reference for representative inputs and expected semantic results across collections, strings, numbers, dates, and validation.
 
-Every native runner uses the same cases. The runners assert behavior locally inside each language; no language executes another language's code.
+Each top-level property names a capability, such as `collections` or `dates`. The next property names a case within that capability, such as `unique`, `emptyAverage`, or `daysBetween`. Most cases contain an `input` and an `expected` value. Some operations need named inputs instead: the `daysBetween` case uses `start`, `end`, and `expected`; date-validity cases use `input` and `expectedValid`.
+
+For example, this existing case shape defines a normal input and its expected result:
+
+```json
+{
+  "collections": {
+    "unique": {
+      "input": [3, 1, 3, 2, 1],
+      "expected": [3, 1, 2]
+    }
+  }
+}
+```
+
+When adding a shared behavior, use a descriptive case name and keep the data language-neutral. Prefer JSON-compatible values: strings, numbers, booleans, null, arrays, and objects. Do not put language-specific class instances or executable snippets in the fixture.
+
+Native runners may load the JSON fixture directly or express the same case in their language's assertion harness. When a runner mirrors a case in source code, update the fixture and that assertion together. Keep any language-specific representation differences in the native runner, and explain meaningful behavioral differences in `docs/cross-language-contracts.md`.
+
+The fixture covers:
+
+- valid inputs
+- invalid and malformed inputs
+- empty collections and empty strings
+- Unicode string reversal
+- inclusive numeric boundaries
+- explicit-offset and local date-time parsing
+- validation boundaries
+- non-coercing numeric and validation behavior
 
 ## Strict parity languages
 

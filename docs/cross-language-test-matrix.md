@@ -14,6 +14,21 @@ Phase 10 establishes a repeatable compatibility suite for equivalent core utilit
 
 Strict means the implementation exposes the capability required by the common matrix. Partial means only the utility surface currently present in that language is regression-tested.
 
+## Understanding strict and partial coverage
+
+A **strict** entry means the language implements the capability covered by the shared contract and has regression coverage for the required behavior. A **partial** entry means the language exposes only part of that capability; its tests cover the implementation that exists, not the full cross-language contract. **Not implemented** means there is no supported implementation in that cell. These statuses describe verified repository coverage, not a ranking of language quality.
+
+To move a capability from partial toward strict:
+
+1. Read the relevant section of `docs/cross-language-contracts.md` and confirm the expected observable behavior.
+2. Inspect the language's existing module and native test harness. Add only the missing API surface needed to meet the contract.
+3. Add normal, empty, invalid, and boundary cases to the language's native tests.
+4. Add or update the matching canonical case in `tests/matrix/fixtures/core-utility-cases.json` when it represents shared behavior.
+5. Record a genuine language-specific semantic difference in the contract instead of silently weakening the expected behavior.
+6. Run the language's manual verification command and update this table only after the implementation and tests have been checked.
+
+Do not mark a cell strict merely because a function with a similar name exists. The required behavior and its regression evidence must both be present.
+
 ## Canonical fixture
 
 The representative cases live in tests/matrix/fixtures/core-utility-cases.json.
