@@ -59,7 +59,10 @@ int main() {
     assert(toLower(u8"ÉCOLE") == u8"École");
     assert(toUpper(u8"école") == u8"éCOLE");
 
+    assert(reverseString("") == "");
     assert(reverseString("ABC") == "CBA");
+    assert(reverseString(u8"A🙂B") == u8"B🙂A");
+    assert(reverseString(u8"école") == u8"elocé");
 
     assert(minValue({4, 2, 7}) == 2);
     assert(minValue({}) == 0);
