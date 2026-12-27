@@ -29,6 +29,8 @@ public final class MatrixTest {
         check(NumberUtils.isNumeric("1e5") && NumberUtils.isNumeric(" 12.5 "), "numbers exponent and whitespace accepted by parseDouble");
         check(!NumberUtils.isNumeric("") && !NumberUtils.isNumeric(" ") && !NumberUtils.isNumeric("--5") && !NumberUtils.isNumeric("12x"), "numbers malformed values");
         check(StringUtils.normalizeWhitespace("  hello  \t world\nagain  ").equals("hello world again"), "strings whitespace normalization edges");
+        check(StringUtils.normalizeWhitespace("").equals(""), "strings empty input whitespace normalization");
+        check(StringUtils.normalizeWhitespace(" \t\n\r ").equals(""), "strings whitespace-only input normalization");
         check(NumberUtils.isNumeric("12.5") && !NumberUtils.isNumeric("12x"), "numbers numeric");
         check(NumberUtils.minValue(List.of(4, 2, 7)) == 2.0 && NumberUtils.maxValue(List.of(4, 2, 7)) == 7.0, "numbers min max");
         check(DateUtils.parseDate("2026-01-01T00:00:00Z") != null, "dates valid");
