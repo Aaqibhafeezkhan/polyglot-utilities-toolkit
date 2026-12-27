@@ -99,6 +99,8 @@ int main() {
     assert(isNumeric("1e-12"));
     assert(!isNumeric(" "));
     assert(!isNumeric("  12"));
+    assert(!isNumeric("\t12"));
+    assert(!isNumeric("12\t"));
     assert(!isNumeric("12  "));
     assert(!isNumeric("abc"));
     assert(!isNumeric("."));
