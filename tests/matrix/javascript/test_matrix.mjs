@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { unique, sum, average, groupBy } from "../../../utilities/collections/javascript/collection_utils.js";
 import { isEmpty, capitalize, reverseString, isValidEmail, normalizeWhitespace, toTitleCase } from "../../../utilities/strings/javascript/string_utils.js";
 import { clamp, isNumeric, minValue, maxValue } from "../../../utilities/numbers/javascript/basic_utils.js";
-import { parseDate, daysBetween } from "../../../utilities/dates/javascript/basic_utils.js";
+import { parseDate, daysBetween, calendarDaysBetween } from "../../../utilities/dates/javascript/basic_utils.js";
 import { isNonEmpty, isEmail, isWithinRange } from "../../../utilities/validation/javascript/basic_utils.js";
 
 const cases = JSON.parse(fs.readFileSync(new URL("../fixtures/core-utility-cases.json", import.meta.url), "utf8"));
@@ -47,6 +47,13 @@ assert.equal(daysBetween("2024-02-29", "2024-03-01"), 1);
 assert.equal(daysBetween("2023-12-31", "2024-01-01"), 1);
 assert.equal(parseDate("2024-12-31T23:30:00-02:00").toISOString(), "2025-01-01T01:30:00.000Z");
 assert.equal(parseDate("not-a-date"), undefined);
+for (const { start, end, expected } of cases.dates.calendarDaysBetween) {
+  assert.equal(calendarDaysBetween(start, end), expected);
+}
+for (const invalid of cases.dates.invalidCalendarDates) {
+  assert.equal(calendarDaysBetween(invalid, "2024-01-01"), undefined);
+  assert.equal(calendarDaysBetween("2024-01-01", invalid), undefined);
+}
 
 // Validation: Canonical fixture cases
 assert.equal(isNonEmpty(cases.validation.nonEmpty.input), cases.validation.nonEmpty.expected);

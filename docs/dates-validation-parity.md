@@ -10,6 +10,8 @@ Date utilities accept ISO-like date/time strings. Empty, non-string, and malform
 
 Timezone-sensitive behavior must never be assumed from the machine locale. Callers should provide an explicit timezone or UTC representation when an instant matters.
 
+For calendar-day distance, JavaScript's `calendarDaysBetween` and Python's `calendar_days_between` compare the dates as written. Consecutive midnights count as one day even when a daylight-saving transition puts them 23 or 25 hours apart. See the [input contract](cross-language-contracts.md#dates).
+
 ## Validation categories
 
 The current cross-language validation helpers cover:

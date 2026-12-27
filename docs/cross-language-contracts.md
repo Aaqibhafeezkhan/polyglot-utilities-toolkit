@@ -82,6 +82,12 @@ Examples of aligned behavior:
 
 Date utilities must document timezone assumptions, calendar boundaries, and invalid dates. A utility should not silently change a date's timezone semantics between language implementations.
 
+In JavaScript and Python, `daysBetween` / `days_between` measure elapsed time in 24-hour units and retain each language's existing parsing and rounding rules. Two minutes across midnight in UTC round to zero elapsed days.
+
+Use `calendarDaysBetween` / `calendar_days_between` for the signed difference between the written Gregorian dates (end minus start). The same two minutes across midnight count as one calendar day. Offsets never shift either date. For example, `2024-01-01T01:00+02:00` and `2023-12-31T23:00Z` denote the same instant and give a calendar difference of -1.
+
+The calendar helpers accept trimmed `YYYY-MM-DD` strings (years 0001–9999), optionally followed by `T` or a space, a 24-hour time `HH:mm[:ss[.fraction]]`, and an optional `Z` or `±HH:mm` offset. An invalid date, time or offset in either argument, or a non-string input, returns `undefined` in JavaScript and `None` in Python.
+
 ### Validation
 
 Validation utilities should distinguish valid input from invalid input without silently coercing values unless coercion is part of the documented contract. Equivalent validators should agree on the same representative valid, invalid, empty, and boundary cases.

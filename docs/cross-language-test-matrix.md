@@ -10,6 +10,7 @@ Phase 10 establishes a repeatable compatibility suite for equivalent core utilit
 | Strings | strict | strict | strict | strict | strict | strict | strict | strict | partial |
 | Numbers | strict | strict | strict | strict | strict | strict | strict | strict | partial |
 | Dates | not in core runner | strict | strict | strict | strict | strict | strict | strict | not implemented |
+| Calendar-day distance | not in core runner | strict | strict | not implemented | not implemented | not implemented | not implemented | not implemented | not implemented |
 | Validation | not in core runner | strict | strict | strict | strict | strict | strict | strict | not implemented |
 
 Strict means the implementation exposes the capability required by the common matrix. Partial means only the utility surface currently present in that language is regression-tested.
@@ -41,6 +42,7 @@ The fixture covers:
 - Unicode string reversal
 - inclusive numeric boundaries
 - explicit-offset and local date-time parsing
+- calendar-day distance across midnight, leap days, DST transitions and different offsets (JavaScript and Python)
 - validation boundaries
 - non-coercing numeric and validation behavior
 
