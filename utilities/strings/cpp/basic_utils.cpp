@@ -1,10 +1,10 @@
 #include <algorithm>
 #include <cctype>
 #include <string>
+#include <vector>
 
-// Note: This implementation performs byte-level ASCII case conversion using
-// std::toupper on unsigned char. Multi-byte UTF-8 sequences and non-ASCII
-// code points are left untouched as individual bytes without Unicode case mapping.
+// Note: capitalize performs byte-level ASCII case conversion. Non-ASCII
+// UTF-8 characters are passed through without Unicode case mapping.
 bool isEmpty(const std::string& value) {
     return value.empty();
 }
@@ -17,7 +17,29 @@ std::string capitalize(const std::string& value) {
 }
 
 std::string reverseString(const std::string& value) {
-    std::string result = value;
-    std::reverse(result.begin(), result.end());
+    std::vector<std::string> codePoints;
+    for (std::size_t index = 0; index < value.size();) {
+        const unsigned char lead = static_cast<unsigned char>(value[index]);
+        std::size_t length = 1;
+        if ((lead & 0xE0) == 0xC0) length = 2;
+        else if ((lead & 0xF0) == 0xE0) length = 3;
+        else if ((lead & 0xF8) == 0xF0) length = 4;
+
+        if (index + length > value.size()) length = 1;
+        for (std::size_t offset = 1; offset < length; ++offset) {
+            const unsigned char continuation = static_cast<unsigned char>(value[index + offset]);
+            if ((continuation & 0xC0) != 0x80) {
+                length = 1;
+                break;
+            }
+        }
+
+        codePoints.emplace_back(value.substr(index, length));
+        index += length;
+    }
+
+    std::reverse(codePoints.begin(), codePoints.end());
+    std::string result;
+    for (const auto& codePoint : codePoints) result += codePoint;
     return result;
 }
