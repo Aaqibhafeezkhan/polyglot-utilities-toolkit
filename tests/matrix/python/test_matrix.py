@@ -53,6 +53,15 @@ class CrossLanguageMatrixTest(unittest.TestCase):
         self.assertEqual(dates.days_between(d["daysBetween"]["start"], d["daysBetween"]["end"]), d["daysBetween"]["expected"])
         self.assertIsNotNone(dates.parse_date(d["localDateTime"]["input"]))
 
+    def test_calendar_days_between(self):
+        for case in cases["dates"]["calendarDaysBetween"]:
+            with self.subTest(case=case):
+                self.assertEqual(dates.calendar_days_between(case["start"], case["end"]), case["expected"])
+        for invalid in cases["dates"]["invalidCalendarDates"]:
+            with self.subTest(invalid=invalid):
+                self.assertIsNone(dates.calendar_days_between(invalid, "2024-01-01"))
+                self.assertIsNone(dates.calendar_days_between("2024-01-01", invalid))
+
     def test_python_dates_preserve_explicit_offsets(self):
         positive = dates.parse_date("2026-10-26T12:00:00+05:30")
         negative = dates.parse_date("2026-10-26T12:00:00-04:00")

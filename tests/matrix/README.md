@@ -55,6 +55,7 @@ C++ remains a partial-capability implementation and is tested separately for the
 - Numeric parsing does not coerce malformed input.
 - Minimum and maximum return the language's absence representation for empty input where supported.
 - Dates accept explicit-offset ISO values and interpret local date-time values as UTC.
+- JavaScript and Python use the `calendarDaysBetween` cases to compare written dates and check each `invalidCalendarDates` value in both argument positions.
 - Invalid dates are rejected without throwing from the public date helper where the existing contract specifies nullable or optional results.
 - Validation range checks are inclusive.
 - Validation does not coerce input.

@@ -26,6 +26,17 @@
     "valid": {"input": "2026-01-01T00:00:00Z", "expectedValid": true},
     "invalid": {"input": "not-a-date", "expectedValid": false},
     "daysBetween": {"start": "2026-01-01T00:00:00Z", "end": "2026-01-03T00:00:00Z", "expected": 2},
+    "calendarDaysBetween": [
+      {"start": "1969-12-31 23:59:59.5Z", "end": "1970-01-01", "expected": 1},
+      {"start": "2024-02-28", "end": "2024-03-01", "expected": 2},
+      {"start": "2026-12-31T23:59", "end": "2027-01-01T00:01", "expected": 1},
+      {"start": "2024-03-10T00:00:00-05:00", "end": "2024-03-11T00:00:00-04:00", "expected": 1},
+      {"start": "2024-11-03T00:00:00-04:00", "end": "2024-11-04T00:00:00-05:00", "expected": 1},
+      {"start": "2024-01-01T01:00:00+02:00", "end": "2023-12-31T23:00:00Z", "expected": -1},
+      {"start": "2026-01-02T00:30:00+09:00", "end": "2026-01-02T23:59:59.999-08:00", "expected": 0},
+      {"start": "0099-12-31", "end": "0100-01-01", "expected": 1}
+    ],
+    "invalidCalendarDates": ["", null, 0, "0000-01-01", "2023-02-29", "2024-03-01T25:00", "2024-03-01T10:00+01:60", "2024-03-01junk"],
     "localDateTime": {"input": "2026-01-01T00:00:00", "expectedValid": true}
   },
   "validation": {
