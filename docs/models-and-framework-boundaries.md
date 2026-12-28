@@ -65,20 +65,57 @@ These are TypeScript compile-time interfaces and enums. Optional properties may 
 
 ## TypeScript forms input contracts
 
-Forms remain a capability under `utilities/forms/typescript/`; the shared model index re-exports them but does not move their ownership.
+Forms are owned by `utilities/forms/typescript/`. The shared TypeScript model index re-exports these capability types, but does not move their ownership. This reference reflects the current interfaces and enum values in the repository.
 
-| Type | Required fields | Optional fields / semantics |
-| --- | --- | --- |
-| `Form` | `formType: string` | `formId`, `processId`. Base for form variants. |
-| `Forms` | None | `forms: Form[]`. Collection wrapper. |
-| `FormSubmission` | None | `formId`, `values: InputValue[]`. |
-| `InputValue` | None | `value: unknown`; consumers must validate the value against the matching form definition. |
-| `QuestionForm` | Inherits `Form.formType` | Title, conclusion, introduction, prompt, question form type, validator. |
-| `TextQuestionForm` | Inherits base form type | Optional row count. |
-| `NumberQuestionForm` | Inherits base form type; requires `inputType` | `NumberInputType.INTEGERINPUT` or `FLOATINPUT`. |
-| `DateQuestionForm` | Inherits base form type; requires `inputType` | `DateInputType` enum. |
-| `ChoiceQuestionForm` | Inherits base form type | Choice form type and `Option[]`. |
-| `SingleChoiceQuestionForm` / `MultipleChoiceQuestionForm` | Inherits choice form | No additional fields are declared. |
-| `MessageForm` | Inherits `Form.formType` | Title, content, and `MessageType`. |
+### Form inheritance
 
-The generated interfaces describe data shape only. They do not define requiredness for optional properties, enforce single-versus-multiple selection, run validators, or coerce submitted values. The form's `formType` and variant-specific input type identify the intended control; validation remains an explicit caller responsibility.
+```text
+Form
+├── QuestionForm
+│   ├── TextQuestionForm
+│   ├── NumberQuestionForm
+│   ├── DateQuestionForm
+│   └── ChoiceQuestionForm
+│       ├── SingleChoiceQuestionForm
+│       └── MultipleChoiceQuestionForm
+└── MessageForm
+```
+
+### Interfaces and fields
+
+| Type | Inheritance | Required fields | Optional fields |
+| --- | --- | --- | --- |
+| `Form` | — | `formType: string` | `formId?: string`, `processId?: string` |
+| `Forms` | — | None | `forms?: Form[]` |
+| `FormSubmission` | — | None | `formId?: string`, `values?: InputValue[]` |
+| `InputValue` | — | None | `value?: unknown` |
+| `QuestionForm` | `Form` | Inherits `formType` | `title?: string`, `conclusion?: string`, `introduction?: string`, `prompt?: string`, `questionFormType?: string`, `validator?: Validator` |
+| `TextQuestionForm` | `QuestionForm` | Inherits `formType` | `rows?: number` |
+| `NumberQuestionForm` | `QuestionForm` | Inherits `formType`; `inputType: NumberInputType` | None |
+| `DateQuestionForm` | `QuestionForm` | Inherits `formType`; `inputType: DateInputType` | None |
+| `ChoiceQuestionForm` | `QuestionForm` | Inherits `formType` | `choiceQuestionFormType?: string`, `options?: Option[]` |
+| `SingleChoiceQuestionForm` | `ChoiceQuestionForm` | Inherits `formType` | Inherits choice fields; no additional fields |
+| `MultipleChoiceQuestionForm` | `ChoiceQuestionForm` | Inherits `formType` | Inherits choice fields; no additional fields |
+| `MessageForm` | `Form` | Inherits `formType` | `title?: string`, `content?: string`, `messageType?: MessageType` |
+
+### Supporting types and enum values
+
+| Type | Required fields or values |
+| --- | --- |
+| `Option` | `id: string`; optional `label?: string` and `description?: string` |
+| `Validator` | `validatorType: string` |
+| `NumberInputType` | `INTEGERINPUT` serializes as `INTEGER_INPUT`; `FLOATINPUT` serializes as `FLOAT_INPUT` |
+| `DateInputType` | `TIME` serializes as `TIME`; `DATE` as `DATE`; `DATETIME` as `DATE_TIME` |
+| `MessageType` | `INFO`, `WARNING`, `ERROR`, `SOLUTION` |
+
+### Relationships and limits
+
+- `Forms.forms` is an optional list of `Form` values. Every concrete form variant inherits the required `formType` field from `Form`.
+- `QuestionForm` is the shared base for text, number, date, and choice questions. Only number and date questions declare a required `inputType` in the current interfaces.
+- `ChoiceQuestionForm.options` contains `Option` values. The single-choice and multiple-choice interfaces add no fields, so selection cardinality is not enforced by these TypeScript shapes.
+- `FormSubmission.formId` is the optional form-level reference; the interface does not require it to match an existing `Form.formId`. `FormSubmission.values` contains `InputValue` objects.
+- Each `InputValue.value` is typed as `unknown`. The current model does not define a question identifier on an `InputValue` or validate a submitted value against a form definition.
+- `MessageForm` is a `Form` variant, not a `QuestionForm`. Its `messageType` is an optional `MessageType`.
+- A `QuestionForm.validator` references a `Validator`, whose current interface requires only a string `validatorType`.
+
+These are compile-time TypeScript interfaces and enums. Optional properties may be absent; the types do not create defaults, validate untrusted JSON, enforce single-versus-multiple selection, execute validators, coerce submitted values, or guarantee runtime immutability. Validate external payloads and submitted values at the application boundary before relying on these shapes.

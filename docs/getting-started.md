@@ -12,7 +12,42 @@ For example, the collections capability contains language-specific implementatio
 
 The same pattern applies to strings, numbers, dates, and validation.
 
+## Verification quick reference
+
+Run the check for the capability and language you changed. The working directory is shown explicitly; the links open the detailed instructions or the native matrix procedure.
+
+| Language | Working directory | Verification | Instructions |
+| --- | --- | --- | --- |
+| TypeScript | Repository root | `npm run test:typescript` (after `npm install`) | [TypeScript](#typescript) |
+| JavaScript | Repository root | `node --experimental-default-type=module tests/matrix/javascript/test_matrix.mjs` | [JavaScript](#javascript) |
+| Python | Repository root | `python -m unittest discover -s tests/matrix/python -p "test_*.py"` | [Python](#python) |
+| Java | `utilities/<capability>/java/` | `mvn test` | [Java](#java) |
+| Go | `utilities/<capability>/go/` | `go test ./...` | [Go](#go) |
+| Rust | `utilities/<capability>/rust/` | `cargo test` | [Rust](#rust) |
+| C# | `utilities/<capability>/csharp/` | `dotnet test` | [C#](#c) |
+| Kotlin | `utilities/<capability>/kotlin/` | `gradle test` | [Kotlin](#kotlin) |
+| C++ | Repository root | Compile the available C++ utility sources with `tests/matrix/cpp/matrix_test.cpp`, then run the executable. | [C++ matrix instructions](../tests/matrix/README.md#manual-commands) |
+
+Java, Go, Rust, C#, and Kotlin capabilities are independent projects. Replace `<capability>` with the capability directory you changed. For full compatibility-matrix procedures and coverage notes, see the [cross-language test matrix](cross-language-test-matrix.md).
+
 ## 2. Choose one language
+
+### TypeScript
+
+Requirements: Node.js and npm.
+
+Representative module:
+
+`utilities/collections/typescript/collectionUtils.ts`
+
+From the repository root, install dependencies once and run the core compatibility runner:
+
+```text
+npm install
+npm run test:typescript
+```
+
+This runner covers the TypeScript collections, strings, and numbers contracts. The [cross-language matrix guide](cross-language-test-matrix.md#typescript-core-verification) describes its scope.
 
 ### JavaScript
 
