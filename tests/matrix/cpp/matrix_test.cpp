@@ -7,6 +7,7 @@ std::vector<int> uniqueValues(const std::vector<int>& values);
 int sum(const std::vector<int>& values);
 double average(const std::vector<int>& values);
 bool isEmpty(const std::string& value);
+bool isBlank(const std::string& value);
 std::string capitalize(const std::string& value);
 std::string reverseString(const std::string& value);
 std::string toLower(std::string value);
@@ -38,6 +39,15 @@ int main() {
 
     assert(isEmpty(""));
     assert(!isEmpty("text"));
+
+    assert(isBlank(""));
+    assert(isBlank(" \t\n\r\v\f"));
+    assert(isBlank(u8"\u0085\u00a0\u1680\u2000\u200a\u2028\u2029\u202f\u205f\u3000"));
+    assert(!isBlank("text"));
+    assert(!isBlank(" \ttext\n"));
+    assert(!isBlank("\xEF\xBB\xBF"));  // U+FEFF BOM is not White_Space.
+    assert(!isBlank("\x1C"));
+    assert(!isBlank("\xFF"));  // Malformed UTF-8 is not blank.
 
     assert(capitalize("") == "");
     assert(capitalize("hello") == "Hello");

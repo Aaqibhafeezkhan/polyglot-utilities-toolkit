@@ -1,5 +1,8 @@
 pub fn is_empty(value: &str) -> bool { value.is_empty() }
 
+/// True for the empty string or only Unicode White_Space characters.
+pub fn is_blank(value: &str) -> bool { value.chars().all(char::is_whitespace) }
+
 pub fn capitalize(value: &str) -> String {
     let mut chars = value.chars();
     match chars.next() {

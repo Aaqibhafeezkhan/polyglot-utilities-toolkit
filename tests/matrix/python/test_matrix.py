@@ -35,6 +35,19 @@ class CrossLanguageMatrixTest(unittest.TestCase):
         self.assertEqual(strings.is_valid_email(s["invalidEmail"]["input"]), s["invalidEmail"]["expected"])
         self.assertEqual(strings.normalize_whitespace(s["normalizeWhitespace"]["input"]), s["normalizeWhitespace"]["expected"])
         self.assertEqual(strings.to_title_case(s["titleCase"]["input"]), s["titleCase"]["expected"])
+        for name in ("isBlank", "isBlankEmpty", "isBlankNull", "isBlankUnicode", "isNotBlank", "isBlankNonString"):
+            self.assertEqual(strings.is_blank(s[name]["input"]), s[name]["expected"], name)
+
+    def test_strings_is_blank_edges(self):
+        whitespace = [0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000]
+        for code_point in whitespace:
+            self.assertTrue(strings.is_blank(chr(code_point)), hex(code_point))
+        self.assertTrue(strings.is_blank("".join(chr(code_point) for code_point in whitespace)))
+        self.assertFalse(strings.is_blank("\ufeff"))
+        self.assertFalse(strings.is_blank("\x1c"))
+        self.assertFalse(strings.is_blank(" \u00a0\ttext\n"))
+        for value in (0, False, b" ", [], {}):
+            self.assertFalse(strings.is_blank(value), repr(value))
 
     def test_numbers(self):
         n = cases["numbers"]

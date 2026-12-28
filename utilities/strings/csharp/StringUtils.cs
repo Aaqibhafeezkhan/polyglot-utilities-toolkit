@@ -12,6 +12,13 @@ public static class StringUtils
         return string.IsNullOrEmpty(value);
     }
 
+    // True for null, the empty string, or only Unicode White_Space characters
+    // (string.IsNullOrWhiteSpace uses the same Unicode White_Space set).
+    public static bool IsBlank(string? value)
+    {
+        return string.IsNullOrWhiteSpace(value);
+    }
+
     public static string? Capitalize(string? value)
     {
         if (string.IsNullOrEmpty(value))

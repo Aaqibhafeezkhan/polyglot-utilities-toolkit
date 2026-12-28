@@ -5,7 +5,7 @@ Go and Rust implementations live beneath the established capability domains.
 ## Covered capabilities
 
 - Collections: uniqueness, grouping, sum, and average.
-- Strings: empty checks, capitalization, Unicode-aware reversal, email-shape validation, whitespace normalization, and title casing.
+- Strings: empty and blank checks, capitalization, Unicode-aware reversal, email-shape validation, whitespace normalization, and title casing.
 - Numbers: clamping, numeric detection, minimum, and maximum.
 - Dates: parsing and day differences with explicit UTC handling for local date-time values in Go, plus standard-library date parsing for ISO calendar dates in Rust.
 - Validation: non-empty, email-shape, and inclusive numeric-range validation.

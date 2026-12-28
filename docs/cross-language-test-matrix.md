@@ -40,6 +40,7 @@ The fixture covers:
 - invalid and malformed inputs
 - empty collections and empty strings
 - Unicode string reversal
+- blank-string detection for empty, whitespace-only and non-string inputs
 - inclusive numeric boundaries
 - explicit-offset and local date-time parsing
 - calendar-day distance across midnight, leap days, DST transitions and different offsets (JavaScript and Python)

@@ -31,6 +31,7 @@ The fixture covers:
 - invalid and malformed inputs
 - empty collections and empty strings
 - Unicode string reversal
+- blank-string detection for empty, whitespace-only and non-string inputs
 - inclusive numeric boundaries
 - explicit-offset and local date-time parsing
 - validation boundaries
@@ -51,6 +52,7 @@ C++ remains a partial-capability implementation and is tested separately for the
 - String reversal is Unicode-aware where the language provides scalar/code-point iteration.
 - Email checks implement the repository's documented email-shape contract.
 - Whitespace normalization collapses runs of whitespace and trims the result.
+- Blank-string checks treat null/empty and Unicode `White_Space`-only strings as blank and do not coerce non-string values.
 - Clamp includes both boundaries.
 - Numeric parsing does not coerce malformed input.
 - Minimum and maximum return the language's absence representation for empty input where supported.
