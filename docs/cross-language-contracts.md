@@ -49,6 +49,15 @@ Examples of aligned behavior:
 - Truncation documents whether the limit counts characters, code points, or another unit.
 - Parsing distinguishes malformed input from a valid empty value.
 
+#### Blank string predicate (`isBlank`)
+
+`isBlank` (JavaScript, TypeScript, C++, Java, Kotlin), `is_blank` (Python, Rust), `IsBlank` (C#, Go) return `true` for an absent value (`null`, `undefined`, `None`), the empty string, or a string that contains only Unicode `White_Space` characters. The recognized whitespace set is the Unicode `White_Space` property: U+0009–U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000–U+200A, U+2028, U+2029, U+202F, U+205F and U+3000.
+
+- Characters that are not Unicode `White_Space`, such as U+FEFF (byte order mark) and the U+001C–U+001F separators, make a string non-blank. In C++, malformed UTF-8 is also not blank.
+- JavaScript, TypeScript and Python do not coerce non-string values: `null`/`undefined`/`None` are blank, while numbers, booleans, objects, arrays, bytes and other types return `false`. Languages with static string types reject non-string arguments at compile time.
+- The predicate never mutates its input or caller-owned state.
+- Implementations agree on the canonical `isBlank*` cases in [`tests/matrix/fixtures/core-utility-cases.json`](../tests/matrix/fixtures/core-utility-cases.json).
+
 #### Unicode string reversal and supported units
 
 String reversal implementations across the repository operate at different units of representation depending on the language runtime and standard library capabilities:

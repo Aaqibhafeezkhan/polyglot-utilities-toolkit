@@ -14,6 +14,15 @@ fun main() {
     check(CollectionUtils.average(listOf(1.0, 2.0, 3.0, 4.0)) == 2.5, "collections average")
     check(CollectionUtils.average(emptyList()) == 0.0, "collections empty average")
     check(StringUtils.isEmpty(""), "strings empty")
+    check(StringUtils.isBlank(null) && StringUtils.isBlank("") && StringUtils.isBlank(" \t\n\r\u000B\u000C"), "strings blank")
+    val whitespace = intArrayOf(0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000)
+    val blank = StringBuilder()
+    for (codePoint in whitespace) {
+        check(StringUtils.isBlank(String(Character.toChars(codePoint))), "strings blank U+" + Integer.toHexString(codePoint))
+        blank.appendCodePoint(codePoint)
+    }
+    check(StringUtils.isBlank(blank.toString()), "strings blank unicode")
+    check(!StringUtils.isBlank("\uFEFF") && !StringUtils.isBlank("\u001C") && !StringUtils.isBlank(" \ttext\n"), "strings not blank")
     check(StringUtils.capitalize("hello") == "Hello", "strings capitalize")
     check(StringUtils.reverseString("A🙂B") == "B🙂A", "strings reverse")
     check(StringUtils.isValidEmail("user@example.com") && !StringUtils.isValidEmail("user@@example.com"), "strings email")

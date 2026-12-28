@@ -8,7 +8,7 @@ JavaScript, Python, C++, Java, Go, and Rust provide collection helpers for commo
 
 ## Strings
 
-JavaScript, Python, Java, Go, and Rust provide reusable string helpers for empty-value detection, capitalization, reversal, email-shape validation, whitespace normalization, and title casing. C++ provides reusable case conversion helpers.
+JavaScript, TypeScript, Python, Java, Kotlin, C#, Go, and Rust provide reusable string helpers for empty-value and blank-string detection, capitalization, reversal, email-shape validation, whitespace normalization, and title casing. C++ provides reusable case conversion and blank-string helpers.
 
 ## Numbers
 

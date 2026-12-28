@@ -10,6 +10,10 @@ var emailPattern = regexp.MustCompile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
 
 func IsEmpty(value string) bool { return value == "" }
 
+// IsBlank reports whether value is empty or contains only Unicode white space
+// (strings.TrimSpace uses unicode.IsSpace, the Unicode White_Space property).
+func IsBlank(value string) bool { return strings.TrimSpace(value) == "" }
+
 func Capitalize(value string) string {
 	if value == "" { return value }
 	runes := []rune(value)

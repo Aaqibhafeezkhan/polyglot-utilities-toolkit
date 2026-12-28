@@ -18,6 +18,14 @@ static class Program
         Check(CollectionUtils.Average(new[] { 1.0, 2.0, 3.0, 4.0 }) == 2.5, "collections average");
         Check(CollectionUtils.Average(Array.Empty<double>()) == 0, "collections empty average");
         Check(StringUtils.IsEmpty(""), "strings empty");
+        Check(StringUtils.IsBlank(null) && StringUtils.IsBlank("") && StringUtils.IsBlank(" \t\n\r\v\f"), "strings blank");
+        var whitespace = new[] { 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000 };
+        foreach (var codePoint in whitespace)
+        {
+            Check(StringUtils.IsBlank(char.ConvertFromUtf32(codePoint)), $"strings blank U+{codePoint:X}");
+        }
+        Check(StringUtils.IsBlank(string.Concat(whitespace.Select(char.ConvertFromUtf32))), "strings blank unicode");
+        Check(!StringUtils.IsBlank("\uFEFF") && !StringUtils.IsBlank("\u001C") && !StringUtils.IsBlank(" \ttext\n"), "strings not blank");
         Check(StringUtils.Capitalize("hello") == "Hello", "strings capitalize");
         Check(StringUtils.ReverseString("A🙂B") == "B🙂A", "strings reverse");
         Check(StringUtils.IsValidEmail("user@example.com") && !StringUtils.IsValidEmail("user@@example.com"), "strings email");

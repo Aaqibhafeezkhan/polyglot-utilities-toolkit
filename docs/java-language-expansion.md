@@ -5,7 +5,7 @@ Java implementations are added beneath the existing capability domains so the re
 ## Covered capabilities
 
 - Collections: uniqueness, grouping, sum, and average.
-- Strings: empty checks, capitalization, Unicode-aware reversal, email-shape validation, whitespace normalization, and title casing.
+- Strings: empty and blank checks, capitalization, Unicode-aware reversal, email-shape validation, whitespace normalization, and title casing.
 - Numbers: clamping, numeric detection, minimum, and maximum.
 - Dates: ISO date-time parsing and day differences with explicit UTC handling for local date-time values.
 - Validation: non-empty, email-shape, and inclusive numeric-range validation.

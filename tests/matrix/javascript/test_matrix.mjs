@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { unique, sum, average, groupBy } from "../../../utilities/collections/javascript/collection_utils.js";
-import { isEmpty, capitalize, reverseString, isValidEmail, normalizeWhitespace, toTitleCase } from "../../../utilities/strings/javascript/string_utils.js";
+import { isEmpty, isBlank, capitalize, reverseString, isValidEmail, normalizeWhitespace, toTitleCase } from "../../../utilities/strings/javascript/string_utils.js";
 import { clamp, isNumeric, minValue, maxValue } from "../../../utilities/numbers/javascript/basic_utils.js";
 import { parseDate, daysBetween, calendarDaysBetween } from "../../../utilities/dates/javascript/basic_utils.js";
 import { isNonEmpty, isEmail, isWithinRange } from "../../../utilities/validation/javascript/basic_utils.js";
@@ -18,6 +18,21 @@ assert.deepEqual(groupBy([{ group: "a", value: 1 }, { group: "b", value: 2 }, { 
 });
 
 assert.equal(isEmpty(""), true);
+for (const name of ["isBlank", "isBlankEmpty", "isBlankNull", "isBlankUnicode", "isNotBlank", "isBlankNonString"]) {
+  assert.equal(isBlank(cases.strings[name].input), cases.strings[name].expected, name);
+}
+assert.equal(isBlank(undefined), true);
+assert.equal(isBlank(null), true);
+assert.equal(isBlank(false), false);
+assert.equal(isBlank(0), false);
+assert.equal(isBlank([]), false);
+assert.equal(isBlank({}), false);
+assert.equal(isBlank("\uFEFF"), false);
+assert.equal(isBlank("\u001C"), false);
+assert.equal(isBlank(" \u00A0\ttext\n"), false);
+for (const codePoint of [0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x20, 0x85, 0xA0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A, 0x2028, 0x2029, 0x202F, 0x205F, 0x3000]) {
+  assert.equal(isBlank(String.fromCodePoint(codePoint)), true, `U+${codePoint.toString(16)}`);
+}
 assert.equal(capitalize(cases.strings.capitalize.input), cases.strings.capitalize.expected);
 assert.equal(reverseString(cases.strings.reverse.input), cases.strings.reverse.expected);
 assert.equal(isValidEmail(cases.strings.validEmail.input), cases.strings.validEmail.expected);
