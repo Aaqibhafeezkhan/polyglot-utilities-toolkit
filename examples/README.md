@@ -403,6 +403,7 @@ println(NumberUtils.clamp(12.0, 0.0, 10.0)) // 10.0 (above)
 - Core fixture cases: [tests/matrix/fixtures/core-utility-cases.json](../tests/matrix/fixtures/core-utility-cases.json)
 - Compatibility runner documentation: [docs/cross-language-test-matrix.md](../docs/cross-language-test-matrix.md)
 - Utility contracts: [docs/cross-language-contracts.md](../docs/cross-language-contracts.md)
+- TypeScript model semantics: [docs/models-and-framework-boundaries.md](../docs/models-and-framework-boundaries.md#typescript-shared-model-semantics)
 - Contributor workflow: [docs/contributing.md](../docs/contributing.md)
 
 When adding a new public capability, prefer extending an existing capability example or adding a new capability-specific example rather than creating a language-first example tree.
@@ -428,4 +429,50 @@ export function SessionAwarePage() {
 }
 ```
 
-The initial duration is 300 seconds. A valid non-negative stored integer is resumed on mount; otherwise the default is used. The component stores the remaining seconds once per tick, removes the key at zero, and returns no visible markup. Because it uses `window` and React effects, it belongs in a client-rendered React environment. The storage key is scoped to the browser tab's session; it is not a server-side session or an authentication mechanism.
+The initial duration is 300 seconds. A valid non-negative stored integer is resumed on mount; otherwise the default is used. The component stores the remaining seconds once per tick, removes the key at zero, and returns no visible markup. Because it uses `window` and React effects, it belongs in a client-rendered React environment. The storage key is scoped to the browser tab's session; it is not a server-side session or an authentication mechanism. Unmounting clears the pending timeout but leaves the last saved value available for a later mount in the same tab session. The component expects browser `sessionStorage` to be accessible; storage exceptions are not caught by this implementation.
+
+
+## Strings: Go title casing
+
+The Go `ToTitleCase` helper lowercases the input, trims its edges, splits it on Unicode whitespace, capitalizes the first rune of each whitespace-delimited word, and joins the words with one space. It preserves punctuation attached to a word; it does not attempt full linguistic title casing or split hyphenated words.
+
+```go
+package main
+
+import (
+	"fmt"
+	strings "github.com/Aaqibhafeezkhan/polyglot-utilities-toolkit/utilities/strings/go"
+)
+
+func main() {
+	inputs := []string{
+		"hello world",
+		"  hello   WORLD  ",
+		"hello, world!",
+		"",
+		"   ",
+	}
+	for _, input := range inputs {
+		fmt.Printf("%q -> %q\n", input, strings.ToTitleCase(input))
+	}
+}
+```
+
+Expected output:
+
+```text
+"hello world" -> "Hello World"
+"  hello   WORLD  " -> "Hello World"
+"hello, world!" -> "Hello, World!"
+"" -> ""
+"   " -> ""
+```
+
+Run the tests from the Go capability directory:
+
+```sh
+cd utilities/strings/go
+go test ./...
+```
+
+The test matrix already covers ordinary words, repeated whitespace, punctuation, empty input, and whitespace-only input in `matrix_test.go`. The public model field and nullability contracts are documented in [the TypeScript shared model guide](../docs/models-and-framework-boundaries.md#typescript-shared-model-semantics).
