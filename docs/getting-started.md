@@ -204,4 +204,4 @@ For language-specific requirements and exact commands, return to the relevant se
 
 ## Manual project policy
 
-There are no GitHub Actions in the project. Build, test, and deployment workflows remain manual by design.
+The repository has one GitHub Pages workflow at `.github/workflows/deploy.yml`. It is manual-only: open **Actions → Deploy GitHub Pages → Run workflow**, select `main`, and start it. The workflow publishes the existing `site/` directory; pushes, pull requests, schedules, and releases do not deploy the site. Build and test commands for the language implementations remain manual and separate from publishing.
