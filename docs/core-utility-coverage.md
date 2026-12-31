@@ -18,7 +18,7 @@ For empty collections, minimum and maximum use language-appropriate absence repr
 
 ## Dates and validation
 
-Java, Go, Rust, JavaScript, Python, and TypeScript provide reusable date and validation capabilities. Go and Rust date implementations remain independent from framework-specific integrations and document their standard-library differences.
+Java, Go, Rust, JavaScript, Python, C#, Kotlin, and TypeScript provide reusable date and validation capabilities, including the proleptic Gregorian leap-year predicate for integer years 1–9999. Go and Rust date implementations remain independent from framework-specific integrations and document their standard-library differences.
 
 ## Forms, models, runtime, and UI
 

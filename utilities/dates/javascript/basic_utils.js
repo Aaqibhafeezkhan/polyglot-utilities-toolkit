@@ -31,3 +31,7 @@ export const calendarDaysBetween = (start, end) => {
     if (first === undefined || last === undefined) return undefined;
     return last - first;
 };
+
+export const isLeapYear = (year) =>
+    Number.isSafeInteger(year) && year >= 1 && year <= 9999 &&
+    (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0));

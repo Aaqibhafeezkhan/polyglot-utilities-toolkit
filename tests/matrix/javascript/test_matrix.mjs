@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { unique, sum, average, groupBy } from "../../../utilities/collections/javascript/collection_utils.js";
 import { isEmpty, isBlank, capitalize, reverseString, isValidEmail, normalizeWhitespace, toTitleCase } from "../../../utilities/strings/javascript/string_utils.js";
 import { clamp, isNumeric, minValue, maxValue } from "../../../utilities/numbers/javascript/basic_utils.js";
-import { parseDate, daysBetween, calendarDaysBetween } from "../../../utilities/dates/javascript/basic_utils.js";
+import { parseDate, daysBetween, calendarDaysBetween, isLeapYear } from "../../../utilities/dates/javascript/basic_utils.js";
 import { isNonEmpty, isEmail, isWithinRange } from "../../../utilities/validation/javascript/basic_utils.js";
 
 const cases = JSON.parse(fs.readFileSync(new URL("../fixtures/core-utility-cases.json", import.meta.url), "utf8"));
@@ -48,6 +48,9 @@ assert.equal(isNumeric(cases.numbers.nonNumeric.input), cases.numbers.nonNumeric
 assert.equal(minValue(cases.numbers.min.input), cases.numbers.min.expected);
 assert.equal(maxValue(cases.numbers.max.input), cases.numbers.max.expected);
 
+for (const { year, expected } of cases.dates.leapYears) assert.equal(isLeapYear(year), expected, String(year));
+assert.equal(isLeapYear(2024.5), false);
+assert.equal(isLeapYear(Number.NaN), false);
 assert.ok(parseDate(cases.dates.valid.input));
 assert.equal(parseDate(cases.dates.invalid.input), undefined);
 assert.equal(daysBetween(cases.dates.daysBetween.start, cases.dates.daysBetween.end), cases.dates.daysBetween.expected);

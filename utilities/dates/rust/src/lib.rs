@@ -1,10 +1,10 @@
-fn is_leap_year(year: i32) -> bool {
+fn is_gregorian_leap_year(year: i32) -> bool {
     year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
 }
 
 fn days_in_month(year: i32, month: u32) -> u32 {
     match month {
-        2 if is_leap_year(year) => 29,
+        2 if is_gregorian_leap_year(year) => 29,
         2 => 28,
         4 | 6 | 9 | 11 => 30,
         _ => 31,
@@ -31,6 +31,12 @@ fn days_from_civil(year: i32, month: u32, day: u32) -> i64 {
     let doy = (153 * month_index + 2) / 5 + day as i32 - 1;
     let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
     era as i64 * 146097 + doe as i64
+}
+
+pub fn is_leap_year(year: i32) -> bool {
+    (1..=9999).contains(&year)
+        && year % 4 == 0
+        && (year % 100 != 0 || year % 400 == 0)
 }
 
 pub fn parse_date(value: &str) -> Option<(i32, u32, u32)> { parse_components(value) }

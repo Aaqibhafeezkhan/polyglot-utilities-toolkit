@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { unique, sum, average, groupBy } from "../../../utilities/collections/typescript/collectionUtils";
 import { isEmpty, isBlank, capitalize, reverseString, isValidEmail, normalizeWhitespace, toTitleCase } from "../../../utilities/strings/typescript/stringUtils";
 import { clamp, isNumeric, minValue, maxValue } from "../../../utilities/numbers/typescript/basicUtils";
+import { isLeapYear } from "../../../utilities/dates/typescript/DateService";
 
 const cases = JSON.parse(fs.readFileSync(new URL("../fixtures/core-utility-cases.json", import.meta.url), "utf8"));
 
@@ -14,6 +15,10 @@ assert.deepEqual(groupBy([{ group: "a", value: 1 }, { group: "b", value: 2 }, { 
   a: [{ group: "a", value: 1 }, { group: "a", value: 3 }],
   b: [{ group: "b", value: 2 }]
 });
+
+for (const { year, expected } of cases.dates.leapYears) assert.equal(isLeapYear(year), expected, String(year));
+assert.equal(isLeapYear(2024.5), false);
+assert.equal(isLeapYear(Number.NaN), false);
 
 assert.equal(isEmpty(""), true);
 for (const name of ["isBlank", "isBlankEmpty", "isBlankNull", "isBlankUnicode", "isNotBlank", "isBlankNonString"] as const) {

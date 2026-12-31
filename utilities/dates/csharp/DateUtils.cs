@@ -4,6 +4,13 @@ namespace PolyglotUtilities.Dates;
 
 public static class DateUtils
 {
+    public static bool IsLeapYear(int year)
+    {
+        return year is >= 1 and <= 9999
+            && year % 4 == 0
+            && (year % 100 != 0 || year % 400 == 0);
+    }
+
     public static DateTimeOffset? ParseDate(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))

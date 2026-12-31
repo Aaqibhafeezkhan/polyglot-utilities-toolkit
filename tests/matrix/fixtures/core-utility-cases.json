@@ -29,6 +29,15 @@
     "max": {"input": [4, 2, 7], "expected": 7}
   },
   "dates": {
+    "leapYears": [
+      {"year": 1900, "expected": false},
+      {"year": 2000, "expected": true},
+      {"year": 2024, "expected": true},
+      {"year": 2100, "expected": false},
+      {"year": 1, "expected": false},
+      {"year": 0, "expected": false},
+      {"year": 10000, "expected": false}
+    ],
     "valid": {"input": "2026-01-01T00:00:00Z", "expectedValid": true},
     "invalid": {"input": "not-a-date", "expectedValid": false},
     "daysBetween": {"start": "2026-01-01T00:00:00Z", "end": "2026-01-03T00:00:00Z", "expected": 2},
