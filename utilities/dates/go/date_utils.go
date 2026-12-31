@@ -2,6 +2,10 @@ package dates
 
 import "time"
 
+func IsLeapYear(year int) bool {
+	return year >= 1 && year <= 9999 && year%4 == 0 && (year%100 != 0 || year%400 == 0)
+}
+
 func ParseDate(value string) (*time.Time, error) {
 	if value == "" { return nil, nil }
 	if parsed, err := time.Parse(time.RFC3339, value); err == nil { return &parsed, nil }

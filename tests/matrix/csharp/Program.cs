@@ -34,6 +34,11 @@ static class Program
         Check(NumberUtils.Clamp(-2, 0, 10) == 0 && NumberUtils.Clamp(12, 0, 10) == 10 && NumberUtils.Clamp(10, 0, 10) == 10, "numbers clamp");
         Check(NumberUtils.IsNumeric("12.5") && !NumberUtils.IsNumeric("12x"), "numbers numeric");
         Check(NumberUtils.MinValue(new[] { 4.0, 2.0, 7.0 }) == 2 && NumberUtils.MaxValue(new[] { 4.0, 2.0, 7.0 }) == 7, "numbers min max");
+        Check(!DateUtils.IsLeapYear(1900), "dates common century");
+        Check(DateUtils.IsLeapYear(2000), "dates 400-year leap");
+        Check(DateUtils.IsLeapYear(2024), "dates ordinary leap");
+        Check(!DateUtils.IsLeapYear(2100), "dates non-400 century");
+        Check(!DateUtils.IsLeapYear(0) && !DateUtils.IsLeapYear(10000), "dates invalid year range");
         Check(DateUtils.ParseDate("2026-01-01T00:00:00Z") is not null, "dates valid");
         Check(DateUtils.ParseDate("not-a-date") is null, "dates invalid");
         Check(DateUtils.DaysBetween("2026-01-01T00:00:00Z", "2026-01-03T00:00:00Z") == 2, "dates days");

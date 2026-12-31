@@ -39,3 +39,10 @@ def calendar_days_between(start, end):
     if first is None or last is None:
         return None
     return (last.date() - first.date()).days
+
+
+def is_leap_year(year):
+    """Return whether an integer year in 1..9999 is Gregorian leap year."""
+    if isinstance(year, bool) or not isinstance(year, int) or not 1 <= year <= 9999:
+        return False
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)

@@ -42,6 +42,11 @@ public final class MatrixTest {
         check(StringUtils.normalizeWhitespace(" \t\n\r ").equals(""), "strings whitespace-only input normalization");
         check(NumberUtils.isNumeric("12.5") && !NumberUtils.isNumeric("12x"), "numbers numeric");
         check(NumberUtils.minValue(List.of(4, 2, 7)) == 2.0 && NumberUtils.maxValue(List.of(4, 2, 7)) == 7.0, "numbers min max");
+        check(!DateUtils.isLeapYear(1900), "dates common century");
+        check(DateUtils.isLeapYear(2000), "dates 400-year leap");
+        check(DateUtils.isLeapYear(2024), "dates ordinary leap");
+        check(!DateUtils.isLeapYear(2100), "dates non-400 century");
+        check(!DateUtils.isLeapYear(0) && !DateUtils.isLeapYear(10000), "dates invalid year range");
         check(DateUtils.parseDate("2026-01-01T00:00:00Z") != null, "dates valid");
         check(DateUtils.parseDate("not-a-date") == null, "dates invalid");
         check(DateUtils.daysBetween("2026-01-01T00:00:00Z", "2026-01-03T00:00:00Z") == 2L, "dates days");

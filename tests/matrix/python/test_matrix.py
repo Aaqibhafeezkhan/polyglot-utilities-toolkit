@@ -59,6 +59,14 @@ class CrossLanguageMatrixTest(unittest.TestCase):
         self.assertEqual(numbers.min_value(n["min"]["input"]), n["min"]["expected"])
         self.assertEqual(numbers.max_value(n["max"]["input"]), n["max"]["expected"])
 
+    def test_leap_years(self):
+        for case in cases["dates"]["leapYears"]:
+            with self.subTest(year=case["year"]):
+                self.assertEqual(dates.is_leap_year(case["year"]), case["expected"])
+        for invalid in (True, False, 2024.0, "2024", None):
+            with self.subTest(invalid=invalid):
+                self.assertFalse(dates.is_leap_year(invalid))
+
     def test_dates(self):
         d = cases["dates"]
         self.assertIsNotNone(dates.parse_date(d["valid"]["input"]))

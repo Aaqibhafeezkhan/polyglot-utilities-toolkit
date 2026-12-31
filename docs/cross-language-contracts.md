@@ -89,6 +89,10 @@ Examples of aligned behavior:
 
 ### Dates
 
+#### Gregorian leap-year predicate (`isLeapYear` / `is_leap_year`)
+
+The date implementations expose a proleptic Gregorian leap-year predicate. The accepted input is an integer year from 1 through 9999 inclusive; non-integer values and years outside that range are invalid and return `false` (statically typed implementations accept their native integer type). A year is a leap year when it is divisible by 400, or divisible by 4 but not by 100. Thus 1900 and 2100 are common years, while 2000 and 2024 are leap years. This range matches the four-digit year domain used by the shared date contracts.
+
 Date utilities must document timezone assumptions, calendar boundaries, and invalid dates. A utility should not silently change a date's timezone semantics between language implementations.
 
 In JavaScript and Python, `daysBetween` / `days_between` measure elapsed time in 24-hour units and retain each language's existing parsing and rounding rules. Two minutes across midnight in UTC round to zero elapsed days.

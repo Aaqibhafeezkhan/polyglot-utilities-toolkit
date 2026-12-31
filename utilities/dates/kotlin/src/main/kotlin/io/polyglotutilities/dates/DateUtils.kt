@@ -8,6 +8,9 @@ import java.time.format.DateTimeParseException
 import kotlin.math.floor
 
 object DateUtils {
+    fun isLeapYear(year: Int): Boolean =
+        year in 1..9999 && year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+
     fun parseDate(value: String?): OffsetDateTime? {
         if (value.isNullOrBlank()) {
             return null
